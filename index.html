@@ -6,7 +6,7 @@
 <title>ILAW — Integrated Localized Alert and Warning System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    ILAW — DESIGN TOKENS
@@ -271,6 +271,19 @@ input{font-family:inherit;}
 #publicView.hide{display:none;}
 
 .login-card{max-width:320px; margin:60px auto 0; background:var(--panel); border:1px solid var(--line-brd); border-radius:var(--radius-lg); padding:26px 22px; text-align:center;}
+.judge-note{
+  --tape: rgba(255,255,255,0.55);
+  width:82%; margin:0 auto 20px; padding:10px 14px 12px;
+  background:#FFF3A8; color:#3A2C05; border-radius:2px;
+  transform:rotate(-2.5deg); box-shadow:0 6px 14px rgba(0,0,0,0.35);
+  font-family:'Caveat', cursive; position:relative;
+}
+.judge-note::before{
+  content:''; position:absolute; top:-8px; left:50%; transform:translateX(-50%) rotate(3deg);
+  width:56px; height:18px; background:var(--tape);
+}
+.judge-note .jn-label{font-size:14px; line-height:1.15; font-weight:600;}
+.judge-note .jn-pass{font-size:23px; line-height:1.2; font-weight:700; letter-spacing:0.02em;}
 .login-card .lock-ic{width:34px;height:34px;margin:0 auto 12px; color:var(--risk-mod);}
 .login-card h2{font-family:var(--f-display); color:var(--text-hi); font-size:15px; letter-spacing:0.04em; text-transform:uppercase; margin:0 0 4px;}
 .login-card p{color:var(--text-lo); font-size:11.5px; margin:0 0 18px;}
@@ -427,6 +440,10 @@ table.status-table{width:100%; border-collapse:collapse; font-size:11px;}
       <svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
       <h2>Control Room Access</h2>
       <p>Authorized personnel only. Enter the access code to continue.</p>
+      <div class="judge-note">
+        <div class="jn-label">demo password:</div>
+        <div class="jn-pass">inajudejacky</div>
+      </div>
       <input type="password" id="pwInput" placeholder="ACCESS CODE" autocomplete="off">
       <button id="pwSubmit">Enter</button>
       <div class="login-error" id="pwError"></div>
